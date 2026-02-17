@@ -15,3 +15,7 @@ parameters:
     description: "เลือกขนาดเครื่อง (F1 คือฟรี ไม่เสียค่าโควตา VM)"
     type: string
     required: true
+    default: "F1"
+    allowed:
+      - F1
+      - B1
