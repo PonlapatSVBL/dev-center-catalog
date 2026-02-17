@@ -4,7 +4,6 @@ summary: Deploys Web App on ARM
 description: Deploys an Azure Web App without a data store
 runner: ARM
 templatePath: azuredeploy.json
-
 parameters:
   - id: webAppCustomName
     name: Web App Name
