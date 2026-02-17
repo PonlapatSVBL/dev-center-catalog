@@ -4,31 +4,50 @@
     "parameters": {
         "location": {
             "type": "string",
-            "defaultValue": "[resourceGroup().location]"
+            "defaultValue": "[resourceGroup().location]",
+            "metadata": {
+                "description": "ภูมิภาคที่ต้องการติดตั้ง"
+            }
         },
-        "resourcePrefix": {
+        "webAppCustomName": {
             "type": "string",
-            "defaultValue": "[format('a{0}', uniqueString(resourceGroup().id))]"
+            "defaultValue": "my-cool-app",
+            "metadata": {
+                "description": "ระบุชื่อ Web App ที่ต้องการ (ภาษาอังกฤษและตัวเลขเท่านั้น)"
+            }
+        },
+        "skuName": {
+            "type": "string",
+            "defaultValue": "F1",
+            "allowedValues": [
+                "F1",
+                "B1"
+            ],
+            "metadata": {
+                "description": "เลือกขนาดเครื่อง: F1 (ฟรี), B1 (ราคาประหยัด)"
+            }
         }
     },
     "variables": {
-        "hostingPlanName": "[format('{0}-hp', parameters('resourcePrefix'))]",
-        "webAppName": "[format('{0}-web', parameters('resourcePrefix'))]"
+        "suffix": "[uniqueString(resourceGroup().id)]",
+        "hostingPlanName": "[format('{0}-plan-{1}', parameters('webAppCustomName'), variables('suffix'))]",
+        "webAppName": "[format('{0}-{1}', parameters('webAppCustomName'), variables('suffix'))]",
+        "skuTier": "[if(equals(parameters('skuName'), 'F1'), 'Free', 'Basic')]"
     },
     "resources": [
         {
             "type": "Microsoft.Web/serverfarms",
-            "apiVersion": "2017-08-01",
+            "apiVersion": "2022-03-01",
             "name": "[variables('hostingPlanName')]",
             "location": "[parameters('location')]",
             "sku": {
-                "tier": "Free",
-                "name": "F1"
+                "name": "[parameters('skuName')]",
+                "tier": "[variables('skuTier')]"
             }
         },
         {
             "type": "Microsoft.Web/sites",
-            "apiVersion": "2020-06-01",
+            "apiVersion": "2022-03-01",
             "name": "[variables('webAppName')]",
             "location": "[parameters('location')]",
             "properties": {

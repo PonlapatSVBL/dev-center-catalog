@@ -1,5 +1,18 @@
 name: WebApp
+version: 1.0.0
 summary: Deploys Web App on ARM
 description: Deploys an Azure Web App without a data store
 runner: ARM
 templatePath: azuredeploy.json
+
+parameters:
+  - id: webAppCustomName
+    name: Web App Name
+    description: "ตั้งชื่อแอปของคุณ (จะมีการต่อท้ายด้วย ID สั้นๆ อัตโนมัติ)"
+    type: string
+    required: true
+  - id: skuName
+    name: Select SKU Size
+    description: "เลือกขนาดเครื่อง (F1 คือฟรี ไม่เสียค่าโควตา VM)"
+    type: string
+    required: true
